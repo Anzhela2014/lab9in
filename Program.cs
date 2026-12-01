@@ -17,17 +17,44 @@ guild.AddHero(sergey);
 Console.WriteLine($">>> {guild.Name}: участников {guild.HeroesCount} <<<");
 Console.WriteLine();
 
+QuestBoard board = new QuestBoard(guild);
+
 Quest floatQuest = new Quest(101, "Вернуть поплавок", 100, 30);
+Console.WriteLine($"Поручение добавлено: {board.AddQuest(floatQuest)}");
 Console.WriteLine($">>> №{floatQuest.Id}: {floatQuest.Title} <<<");
 
-Console.WriteLine($"Назначение Сергея: {floatQuest.TryAssign(sergey)}");
+Console.WriteLine($"Назначение Сергея: {board.TryAssign(101, " сЕрГеЙ ")}");
 Hero? assigned = floatQuest.AssignedHero;
 if (assigned != null) {
     Console.WriteLine($"Исполнитель: {assigned.Name}");
 }
 Console.WriteLine($"Опыт после назначения: {sergey.Experience}");
 
-Console.WriteLine($"Завершение: {floatQuest.TryComplete()}");
+Console.WriteLine($"Завершение: {board.TryComplete(101)}");
 Console.WriteLine($"Опыт после завершения: {sergey.Experience}");
-Console.WriteLine($"Повторное завершение: {floatQuest.TryComplete()}");
+Console.WriteLine($"Повторное завершение: {board.TryComplete(101)}");
 Console.WriteLine($"Опыт после повтора: {sergey.Experience}");
+
+Console.WriteLine();
+Console.WriteLine(floatQuest.GetInfo());
+Console.WriteLine(sergey.GetInfo());
+
+Console.WriteLine("\n>>> Задание: Магазин <<<");
+
+Product product1 = new Product("Ноутбук", 55000, "Электроника", 5);
+Product product2 = new Product("Наушники", 3500, "Аксессуары", 12);
+
+Store store = new Store("Мой магазин");
+store.AddProduct(product1);
+store.AddProduct(product2);
+
+Order order1 = new Order(1, 2);
+Console.WriteLine($"Привязали ноутбуки к заказу: {order1.TryAttach(product1)}");
+Console.WriteLine($"Остаток до закрытия заказа: {product1.Stock}");
+Console.WriteLine($"Закрыли заказ: {order1.TryComplete()}");
+Console.WriteLine($"Повторное закрытие заказа: {order1.TryComplete()}");
+
+Product? foundProduct = store.FindProductByName("Ноутбук");
+if (foundProduct != null) {
+    Console.WriteLine($"Остаток ноутбуков в магазине после заказа: {foundProduct.Stock}");
+}
