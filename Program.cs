@@ -58,3 +58,20 @@ if (sergeyQuest == null) {
 
 Console.WriteLine();
 Console.WriteLine(sergey.GetInfo());
+
+Console.WriteLine("\n>>> Задание: Магазин <<<");
+
+Product product1 = new Product("Ноутбук", 55000, "Электроника", 5);
+Store store = new Store("Мой магазин");
+store.AddProduct(product1);
+
+Order orderA = new Order(10, 1);
+Order orderB = new Order(11, 2);
+store.AddOrder(orderA);
+store.AddOrder(orderB);
+
+Console.WriteLine($"Оформили первый заказ на ноутбук: {orderA.TryAttach(product1)}");
+Console.WriteLine($"Есть ли активный заказ на ноутбук: {store.HasActiveOrder(product1)}");
+Console.WriteLine($"Отмена первого заказа: {orderA.TryCancel()}");
+Console.WriteLine($"Повторная отмена первого заказа: {orderA.TryCancel()}");
+Console.WriteLine($"Есть ли активный заказ после отмены: {store.HasActiveOrder(product1)}");

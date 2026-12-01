@@ -2,7 +2,7 @@ public class Order {
     public int Id { get; private set; }
     public Product? OrderedProduct { get; private set; }
     public int Quantity { get; private set; }
-    public bool IsCompleted { get; private set; }
+    public OrderStatus Status { get; private set; }
 
     public Order(int id, int quantity) {
         Id = id;
@@ -12,14 +12,11 @@ public class Order {
             Quantity = quantity;
         }
         OrderedProduct = null;
-        IsCompleted = false;
+        Status = OrderStatus.Open;
     }
 
     public bool TryAttach(Product product) {
-        if (IsCompleted) {
-            return false;
-        }
-        if (OrderedProduct != null) {
+        if (Status != OrderStatus.Open) {
             return false;
         }
         if (!product.IsAvailable) {
@@ -30,11 +27,12 @@ public class Order {
         }
 
         OrderedProduct = product;
+        Status = OrderStatus.Attached;
         return true;
     }
 
     public bool TryComplete() {
-        if (IsCompleted) {
+        if (Status != OrderStatus.Attached) {
             return false;
         }
         if (OrderedProduct == null) {
@@ -44,7 +42,16 @@ public class Order {
             return false;
         }
 
-        IsCompleted = true;
+        Status = OrderStatus.Completed;
+        return true;
+    }
+
+    public bool TryCancel() {
+        if (Status != OrderStatus.Open && Status != OrderStatus.Attached) {
+            return false;
+        }
+
+        Status = OrderStatus.Cancelled;
         return true;
     }
 }

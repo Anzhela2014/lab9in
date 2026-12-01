@@ -1,5 +1,6 @@
 public class Store {
     private List<Product> _products = new List<Product>();
+    private List<Order> _orders = new List<Order>();
 
     public string Name { get; private set; }
     public int ProductsCount => _products.Count;
@@ -35,5 +36,19 @@ public class Store {
         }
 
         return null;
+    }
+
+    public bool AddOrder(Order order) {
+        _orders.Add(order);
+        return true;
+    }
+
+    public bool HasActiveOrder(Product product) {
+        foreach (Order order in _orders) {
+            if (order.Status == OrderStatus.Attached && order.OrderedProduct == product) {
+                return true;
+            }
+        }
+        return false;
     }
 }
