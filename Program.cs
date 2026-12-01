@@ -40,3 +40,21 @@ List<Quest> quests = board.GetQuests();
 foreach (Quest quest in quests) {
     Console.WriteLine(quest.GetInfo());
 }
+
+Console.WriteLine($"Открыто: {board.CountByStatus(QuestStatus.Open)}, " +
+                  $"назначено: {board.CountByStatus(QuestStatus.Assigned)}, " +
+                  $"выполнено: {board.CountByStatus(QuestStatus.Completed)}, " +
+                  $"отменено: {board.CountByStatus(QuestStatus.Cancelled)}");
+
+Quest? yaroslavQuest = board.FindActiveQuest("Ярослав");
+if (yaroslavQuest != null) {
+    Console.WriteLine($"Ярослав сейчас: №{yaroslavQuest.Id} «{yaroslavQuest.Title}»");
+}
+
+Quest? sergeyQuest = board.FindActiveQuest("Сергей");
+if (sergeyQuest == null) {
+    Console.WriteLine("Сергей сейчас: свободен");
+}
+
+Console.WriteLine();
+Console.WriteLine(sergey.GetInfo());

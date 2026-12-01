@@ -87,4 +87,28 @@ public class QuestBoard {
 
         return _guild.RemoveHero(hero.Name);
     }
+
+    public int CountByStatus(QuestStatus status) {
+        int count = 0;
+        foreach (Quest quest in _quests) {
+            if (quest.Status == status) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public Quest? FindActiveQuest(string heroName) {
+        Hero? hero = _guild.FindHeroByName(heroName);
+        if (hero == null) {
+            return null;
+        }
+
+        foreach (Quest quest in _quests) {
+            if (quest.Status == QuestStatus.Assigned && quest.AssignedHero == hero) {
+                return quest;
+            }
+        }
+        return null;
+    }
 }
