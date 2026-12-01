@@ -7,6 +7,9 @@ public class QuestBoard {
     }
 
     public bool AddQuest(Quest quest) {
+        if (quest.Status != QuestStatus.Open) {
+            return false;
+        }
         if (FindQuest(quest.Id) != null) {
             return false;
         }
@@ -43,5 +46,13 @@ public class QuestBoard {
             return false;
         }
         return quest.TryComplete();
+    }
+
+    public bool TryCancel(int questId) {
+        Quest? quest = FindQuest(questId);
+        if (quest == null) {
+            return false;
+        }
+        return quest.TryCancel();
     }
 }
