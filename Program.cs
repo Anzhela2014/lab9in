@@ -19,42 +19,24 @@ Console.WriteLine();
 
 QuestBoard board = new QuestBoard(guild);
 
-Quest floatQuest = new Quest(101, "Вернуть поплавок", 100, 30);
-Console.WriteLine($"Поручение добавлено: {board.AddQuest(floatQuest)}");
-Console.WriteLine($">>> №{floatQuest.Id}: {floatQuest.Title} <<<");
+board.AddQuest(new Quest(101, "Вернуть поплавок", 100, 30));
+board.TryAssign(101, "Сергей");
+board.TryComplete(101);
 
-Console.WriteLine($"Назначение Сергея: {board.TryAssign(101, " сЕрГеЙ ")}");
-Hero? assigned = floatQuest.AssignedHero;
-if (assigned != null) {
-    Console.WriteLine($"Исполнитель: {assigned.Name}");
-}
-Console.WriteLine($"Опыт после назначения: {sergey.Experience}");
+board.AddQuest(new Quest(102, "Проверить нижнюю площадку", 100, 10));
+board.AddQuest(new Quest(103, "Снять мерки для насоса больницы", 100, 20));
+board.AddQuest(new Quest(104, "Обследовать ответвление", 100, 15));
 
-Console.WriteLine($"Завершение: {board.TryComplete(101)}");
-Console.WriteLine($"Опыт после завершения: {sergey.Experience}");
-Console.WriteLine($"Повторное завершение: {board.TryComplete(101)}");
-Console.WriteLine($"Опыт после повтора: {sergey.Experience}");
+Console.WriteLine($"Сергей на №102: {board.TryAssign(102, "Сергей")}");
+Console.WriteLine($"Сергей на №103: {board.TryAssign(103, "Сергей")}");
+Console.WriteLine($"Отмена №102: {board.TryCancel(102)}");
+Console.WriteLine($"Сергей на №103: {board.TryAssign(103, "Сергей")}");
+Console.WriteLine($"Завершение №103: {board.TryComplete(103)}");
+Console.WriteLine($"Ярослав на №104: {board.TryAssign(104, "Ярослав")}");
+Console.WriteLine($"Удалить Сергея: {board.TryRemoveMember("Сергей")}");
 
 Console.WriteLine();
-Console.WriteLine(floatQuest.GetInfo());
-Console.WriteLine(sergey.GetInfo());
-
-Console.WriteLine("\n>>> Задание: Магазин <<<");
-
-Product product1 = new Product("Ноутбук", 55000, "Электроника", 5);
-Product product2 = new Product("Наушники", 3500, "Аксессуары", 12);
-
-Store store = new Store("Мой магазин");
-store.AddProduct(product1);
-store.AddProduct(product2);
-
-Order order1 = new Order(1, 2);
-Console.WriteLine($"Привязали ноутбуки к заказу: {order1.TryAttach(product1)}");
-Console.WriteLine($"Остаток до закрытия заказа: {product1.Stock}");
-Console.WriteLine($"Закрыли заказ: {order1.TryComplete()}");
-Console.WriteLine($"Повторное закрытие заказа: {order1.TryComplete()}");
-
-Product? foundProduct = store.FindProductByName("Ноутбук");
-if (foundProduct != null) {
-    Console.WriteLine($"Остаток ноутбуков в магазине после заказа: {foundProduct.Stock}");
+List<Quest> quests = board.GetQuests();
+foreach (Quest quest in quests) {
+    Console.WriteLine(quest.GetInfo());
 }

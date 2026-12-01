@@ -36,4 +36,13 @@ public class Guild {
 
         return null;
     }
+
+    public bool RemoveHero(string name) {
+        Hero? hero = FindHeroByName(name);
+        if (hero == null) {
+            return false;
+        }
+
+        return _heroes.Remove(hero);
+    }
 }
