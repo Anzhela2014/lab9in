@@ -1,6 +1,6 @@
-public enum OrderStatus {
+public enum QuestStatus {
     Open,
-    Attached,
+    Assigned,
     Completed,
     Cancelled
 }
