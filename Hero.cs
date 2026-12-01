@@ -1,10 +1,9 @@
-//черчеж героя какой он будет
 public class Hero {
     private string _name = "Безымянный герой";
 
     public string Name {
         get {
-            return _name; //get для того чтобы передать из нэйм данные
+            return _name;
         }
 
         private set {
@@ -13,11 +12,11 @@ public class Hero {
                 return;
             }
 
-            _name = value.Trim(); //убирает пробелы
+            _name = value.Trim();
         }
     }
 
-    public int Health { get; private set; } // менять можно только методам внутри херо
+    public int Health { get; private set; }
     public int MaxHealth { get; private set; }
     public int Level { get; private set; }
     public int Experience { get; private set; }
@@ -35,7 +34,7 @@ public class Hero {
             MaxHealth = 200;
         }
 
-        Health = health; //задаем здоровье
+        Health = health;
 
         if (Health < 0) {
             Health = 0;
@@ -76,12 +75,16 @@ public class Hero {
         Health += amount;
     }
 
-    public void GainExperience(int amount) {
+    public bool CanGainExperience(int amount) {
         if (amount <= 0) {
-            return;
+            return false;
         }
 
-        if (amount > 2147483647 - Experience) {
+        return amount <= int.MaxValue - Experience;
+    }
+
+    public void GainExperience(int amount) {
+        if (!CanGainExperience(amount)) {
             return;
         }
 

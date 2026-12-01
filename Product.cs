@@ -27,6 +27,24 @@ public class Product {
         Stock += amount;
     }
 
+    public bool TrySell(int amount) {
+        if (amount <= 0) {
+            return false;
+        }
+        if (!IsAvailable) {
+            return false;
+        }
+        if (Stock < amount) {
+            return false;
+        }
+
+        Stock -= amount;
+        if (Stock == 0) {
+            IsAvailable = false;
+        }
+        return true;
+    }
+
     public string GetInfo() {
         return $"Товар: {Name}, категория: {Category}, цена: {Price} руб., на складе: {Stock}, в наличии: {IsAvailable}";
     }
