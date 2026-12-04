@@ -1,9 +1,9 @@
 public class Product {
-    public string Name;
-    public double Price;
-    public string Category;
-    public int Stock { get; private set; }
-    public bool IsAvailable;
+    public string Name; //название
+    public double Price; //цена
+    public string Category; //категория
+    public int Stock { get; private set; } //это могумт меня только методы самого product //это количество
+    public bool IsAvailable; //в продаже или нет
 
     public Product(string name, double price, string category, int stock) {
         Name = name;
@@ -19,7 +19,7 @@ public class Product {
         IsAvailable = true;
     }
 
-    public void AddStock(int amount) {
+    public void AddStock(int amount) { //сколько штук привезли на склад
         if (amount <= 0) {
             return;
         }
@@ -27,7 +27,7 @@ public class Product {
         Stock += amount;
     }
 
-    public bool TrySell(int amount) {
+    public bool TrySell(int amount) { //возвращаем true ili false
         if (amount <= 0) {
             return false;
         }
@@ -42,10 +42,11 @@ public class Product {
         if (Stock == 0) {
             IsAvailable = false;
         }
-        return true;
+        return true; //товар продан 
     }
 
     public string GetInfo() {
         return $"Товар: {Name}, категория: {Category}, цена: {Price} руб., на складе: {Stock}, в наличии: {IsAvailable}";
     }
 }
+//сам метод ничего не печатает

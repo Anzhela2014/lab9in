@@ -1,6 +1,6 @@
 public enum OrderStatus {
-    Open,
-    Attached,
-    Completed,
-    Cancelled
+    Open, //создали заказ пустой
+    Attached, //прикрепили товар в работе
+    Completed, // выполнен итог
+    Cancelled //отменен
 }
